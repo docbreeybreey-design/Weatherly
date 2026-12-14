@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weatherly | Weather Intelligence</title>
+
+    <meta name="description" content="Weatherly provides real-time weather updates, forecasts and weather insights for cities around the world.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <div class="weather-dashboard">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+
+                <h2>Weather<span>ly</span></h2>
+            </div>
+
+
+            <div class="sidebar-location">
+
+                <p class="sidebar-label">YOUR LOCATION</p>
+
+                <div class="location-display">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <div>
+                        <h4 id="sidebarCity">Nairobi</h4>
+                        <span id="sidebarCountry">Kenya</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-navigation">
+
+                <p class="sidebar-label">MENU</p>
+
+                <a href="#overview" class="sidebar-link active">
+                    <i class="fa-solid fa-grid-2"></i>
+                    <span>Overview</span>
+                </a>
+
+                <a href="#forecast" class="sidebar-link">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Forecast</span>
+                </a>
+
+                <a href="#analytics" class="sidebar-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+
+                <a href="#nearbyCities" class="sidebar-link">
+                    <i class="fa-solid fa-city"></i>
+                    <span>Nearby Cities</span>
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-bottom-icon">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+
+                <h4>Weatherly</h4>
+
+                <p>Your weather, simplified.</p>
+
+                <span>Version 1.0.0</span>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================
+                 TOPBAR
+            ================================== -->
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <h1>Weather Dashboard</h1>
+
+                    <p>Stay informed. Stay prepared.</p>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <div class="topbar-date">
+
+                        <i class="fa-regular fa-calendar"></i>
+
+                        <span id="currentDate">
+                            Loading date...
+                        </span>
+
+                    </div>
+
+
+                    <button class="icon-button" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =================================
+                 SEARCH SECTION
+            ================================== -->
+
+            <section class="search-section" id="overview">
+
+                <div class="search-heading">
+
+                    <div>
+                        <span class="eyebrow">WEATHER INTELLIGENCE</span>
+
+                        <h2>Discover the weather<br>around you.</h2>
+
+                        <p>Explore real-time conditions and forecasts from anywhere in the world.</p>
+                    </div>
+
+                    <div class="search-decoration">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </div>
+
+                </div>
+
+
+                <form class="city-search" id="searchForm">
+
+                    <div class="search-input-wrapper">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            id="citySearch"
+                            placeholder="Search for a city..."
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="search-button">
+                        Search
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="location-button"
+                        id="currentLocationBtn"
+                        aria-label="Use current location"
+                        title="Use my location"
+                    >
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                    </button>
+
+                </form>
+
+
+                <p class="search-message" id="searchMessage"></p>
+
+            </section>
+
+
+
+            <!-- =================================
+                 CURRENT WEATHER
+            ================================== -->
+
+            <section class="current-weather-section">
+
+                <div class="current-weather-card">
+
+                    <div class="current-weather-main">
+
+                        <div class="current-location-info">
+
+                            <span class="eyebrow">CURRENT WEATHER</span>
+
+                            <h2 id="currentCity">Nairobi, Kenya</h2>
+
+                            <p id="localTime">Local time</p>
+
+                        </div>
+
+
+                        <div class="current-temperature">
+
+                            <h1 id="currentTemperature">--°</h1>
+
+                            <div>
+                                <h3 id="weatherDescription">Loading weather...</h3>
+
+                                <p id="feelsLike">
+                                    Feels like --
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="current-weather-bottom">
+
+                            <div>
+                                <i class="fa-solid fa-sun"></i>
+                                <span id="sunrise">Sunrise --:--</span>
+                            </div>
+
+                            <div>
+                                <i class="fa-solid fa-moon"></i>
+                                <span id="sunset">Sunset --:--</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="current-weather-visual">
+
+                        <div class="weather-orbit orbit-one"></div>
+                        <div class="weather-orbit orbit-two"></div>
+
+                        <i class="fa-solid fa-sun weather-sun"></i>
+
+                        <i class="fa-solid fa-cloud weather-cloud"></i>
+
+                        <span class="weather-visual-label" id="visualCondition">
+                            CURRENT CONDITIONS
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 WEATHER DETAILS
+            ================================== -->
+
+            <section class="weather-details-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">WEATHER CONDITIONS</span>
+                        <h3>Today's Overview</h3>
+                    </div>
+
+                    <span class="live-indicator">
+                        <span></span>
+                        Live weather
+                    </span>
+
+                </div>
+
+
+                <div class="weather-details-grid">
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-card-top">
+                            <div class="detail-icon humidity-icon">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+
+                            <span>HUMIDITY</span>
+                        </div>
+
+                        <h2 id="humidityValue">--%</h2>
+
+                        <p>Relative humidity</p>
+
+                    </div>
+
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-card-top">
+                            <div class="detail-icon wind-icon">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+
+                            <span>WIND SPEED</span>
+                        </div>
+
+                        <h2 id="windValue">-- km/h</h2>
+
+                        <p>Current wind speed</p>
+
+                    </div>
+
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-card-top">
+                            <div class="detail-icon rain-icon">
+                                <i class="fa-solid fa-cloud-rain"></i>
+                            </div>
+
+                            <span>PRECIPITATION</span>
+                        </div>
+
+                        <h2 id="precipitationValue">-- mm</h2>
+
+                        <p>Current precipitation</p>
+
+                    </div>
+
+
+
+                    <div class="detail-card">
+
+                        <div class="detail-card-top">
+                            <div class="detail-icon uv-icon">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+
+                            <span>UV INDEX</span>
+                        </div>
+
+                        <h2 id="uvValue">--</h2>
+
+                        <p id="uvDescription">UV conditions</p>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 WEEKLY FORECAST
+            ================================== -->
+
+            <section class="forecast-section" id="forecast">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">PLAN AHEAD</span>
+                        <h3>7-Day Forecast</h3>
+                        <p>Weather predictions for the coming days.</p>
+                    </div>
+
+
+                    <span class="section-badge">
+                        <i class="fa-solid fa-calendar-week"></i>
+                        Weekly forecast
+                    </span>
+
+                </div>
+
+
+                <div class="forecast-grid" id="forecastGrid">
+
+
+                    <!-- Day 1 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Today</span>
+
+                        <i class="fa-solid fa-cloud-sun forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Day 2 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Tomorrow</span>
+
+                        <i class="fa-solid fa-cloud forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Day 3 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Wednesday</span>
+
+                        <i class="fa-solid fa-sun forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Day 4 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Thursday</span>
+
+                        <i class="fa-solid fa-cloud-sun forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Day 5 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Friday</span>
+
+                        <i class="fa-solid fa-cloud-rain forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Day 6 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Saturday</span>
+
+                        <i class="fa-solid fa-cloud-sun forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Day 7 -->
+
+                    <div class="forecast-card">
+
+                        <span class="forecast-day">Sunday</span>
+
+                        <i class="fa-solid fa-sun forecast-weather-icon"></i>
+
+                        <h3>--°</h3>
+
+                        <p>Loading...</p>
+
+                        <div class="forecast-temperatures">
+                            <span>--°</span>
+                            <span>--°</span>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 WEATHER ANALYTICS
+            ================================== -->
+
+            <section class="analytics-section" id="analytics">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">WEATHER INSIGHTS</span>
+                        <h3>Weather Analytics</h3>
+                        <p>Understand weather patterns and trends.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-grid">
+
+
+                    <!-- CHANCE OF RAIN -->
+
+                    <div class="analytics-card">
+
+                        <div class="analytics-card-heading">
+
+                            <div>
+                                <h3>Chance of Rain</h3>
+                                <p>Hourly precipitation probability</p>
+                            </div>
+
+                            <span class="analytics-icon">
+                                <i class="fa-solid fa-cloud-rain"></i>
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart-container">
+                            <canvas id="rainChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- MONTHLY TEMPERATURE -->
+
+                    <div class="analytics-card">
+
+                        <div class="analytics-card-heading">
+
+                            <div>
+                                <h3>Average Monthly Temperature</h3>
+                                <p>Temperature trends throughout the year</p>
+                            </div>
+
+                            <span class="analytics-icon">
+                                <i class="fa-solid fa-temperature-half"></i>
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart-container">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 HOURLY FORECAST
+            ================================== -->
+
+            <section class="hourly-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">THE NEXT 24 HOURS</span>
+                        <h3>Hourly Forecast</h3>
+                        <p>See how the weather changes throughout the day.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="hourly-forecast" id="hourlyForecast">
+
+                    <!-- JavaScript will generate hourly weather cards here -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 NEARBY CITIES
+            ================================== -->
+
+            <section class="nearby-cities-section" id="nearbyCities">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="eyebrow">EXPLORE YOUR REGION</span>
+                        <h3>Nearby Cities</h3>
+                        <p>Discover weather conditions in other cities.</p>
+                    </div>
+
+
+                    <button class="text-button" id="viewAllCitiesBtn">
+                        View all
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="nearby-cities-grid" id="nearbyCitiesGrid">
+
+
+                    <div class="city-card">
+
+                        <div class="city-card-info">
+                            <span>Kenya</span>
+                            <h3>Nairobi</h3>
+                        </div>
+
+                        <i class="fa-solid fa-cloud-sun city-weather-icon"></i>
+
+                        <h2>--°</h2>
+
+                        <p>Loading weather...</p>
+
+                    </div>
+
+
+                    <div class="city-card">
+
+                        <div class="city-card-info">
+                            <span>Kenya</span>
+                            <h3>Mombasa</h3>
+                        </div>
+
+                        <i class="fa-solid fa-sun city-weather-icon"></i>
+
+                        <h2>--°</h2>
+
+                        <p>Loading weather...</p>
+
+                    </div>
+
+
+                    <div class="city-card">
+
+                        <div class="city-card-info">
+                            <span>Kenya</span>
+                            <h3>Kisumu</h3>
+                        </div>
+
+                        <i class="fa-solid fa-cloud-rain city-weather-icon"></i>
+
+                        <h2>--°</h2>
+
+                        <p>Loading weather...</p>
+
+                    </div>
+
+
+                    <div class="city-card">
+
+                        <div class="city-card-info">
+                            <span>Kenya</span>
+                            <h3>Nakuru</h3>
+                        </div>
+
+                        <i class="fa-solid fa-cloud city-weather-icon"></i>
+
+                        <h2>--°</h2>
+
+                        <p>Loading weather...</p>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 FOOTER
+            ================================== -->
+
+            <footer class="footer">
+
+                <div class="footer-logo">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    <span>Weatherly</span>
+                </div>
+
+                <p>Making weather information simple, beautiful and accessible.</p>
+
+                <span class="footer-copyright">
+                    &copy; 2026 Weatherly. All rights reserved.
+                </span>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- Main JavaScript -->
+    <script src="JS/script.js"></script>
+
+</body>
+
+</html>
